@@ -103,10 +103,8 @@ export default function App() {
   }, []);
 
   const loadPrivateData = useCallback(
-    async (profile: User, loadedUnits?: Unit[]) => {
+    async (profile: User, unitsList: Unit[]) => {
       if (!supabase) return;
-
-      const unitsList = loadedUnits && loadedUnits.length > 0 ? loadedUnits : units;
 
       // Auto-create active-period bill for tenant if missing
       if (profile.role === 'tenant' && profile.unit_id) {
@@ -156,7 +154,7 @@ export default function App() {
         setInquiries([]);
       }
     },
-    [currentPeriod, units]
+    [currentPeriod]
   );
 
   // Initial load & Supabase auth listener
@@ -168,26 +166,33 @@ export default function App() {
 
     const bootstrap = async () => {
       setIsLoadingData(true);
-      const loadedUnits = await loadUnits();
+      try {
+        const loadedUnits = await loadUnits();
 
-      const {
-        data: { session },
-      } = await client.auth.getSession();
+        const {
+          data: { session },
+        } = await client.auth.getSession();
 
-      if (session?.user && mounted) {
-        const { data: profile } = await client
-          .from('profiles')
-          .select('*')
-          .eq('id', session.user.id)
-          .maybeSingle();
+        if (session?.user && mounted) {
+          const { data: profile } = await client
+            .from('profiles')
+            .select('*')
+            .eq('id', session.user.id)
+            .maybeSingle();
 
-        if (profile && mounted) {
-          const typedProfile = profile as User;
-          setCurrentUser(typedProfile);
-          await loadPrivateData(typedProfile, loadedUnits);
+          if (profile && mounted) {
+            const typedProfile = profile as User;
+            setCurrentUser(typedProfile);
+            await loadPrivateData(typedProfile, loadedUnits);
+          }
         }
+      } catch (err) {
+        if (mounted) {
+          setActionError(err instanceof Error ? err.message : 'Gagal memuat data awal.');
+        }
+      } finally {
+        if (mounted) setIsLoadingData(false);
       }
-      if (mounted) setIsLoadingData(false);
     };
 
     bootstrap();
