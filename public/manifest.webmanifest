@@ -1,0 +1,27 @@
+{
+  "name": "Roomify - Kontrakan Herachan",
+  "short_name": "Roomify",
+  "description": "Aplikasi manajemen 15 unit Kontrakan Herachan (RT 015, RT 001, RT 011) untuk penyewa dan pemilik.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFAFC",
+  "theme_color": "#DB2777",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
+
