@@ -1,0 +1,6 @@
+{
+  "name": "Roomify - Kontrakan Herachan",
+  "description": "Aplikasi manajemen 15 unit Kontrakan Herachan (RT 015, RT 001, RT 011) berbasis PHP Native & MySQL dengan tema Pastel Pink & Butter Yellow.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
