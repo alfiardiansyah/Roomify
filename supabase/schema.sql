@@ -292,3 +292,27 @@ CREATE POLICY "payment_proofs_read_own_or_owner"
     )
   );
 
+-- ===================================================================
+-- Explicit Table & Sequence Privileges (RLS still enforces row access)
+-- ===================================================================
+
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+
+GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO service_role;
+GRANT ALL ON ALL FUNCTIONS IN SCHEMA public TO service_role;
+
+GRANT SELECT ON public.units TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON public.units TO authenticated;
+
+GRANT INSERT ON public.inquiries TO anon, authenticated;
+GRANT SELECT, UPDATE, DELETE ON public.inquiries TO authenticated;
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.profiles TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.payments TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.reports TO authenticated;
+
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.is_owner() TO anon, authenticated, service_role;
+GRANT EXECUTE ON FUNCTION public.current_user_unit_id() TO anon, authenticated, service_role;
+
